@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Clark Kimberling conjectured that the four inequalities below hold for every positive integer $n$.",
+      "id": "positive-index",
+      "lean_fragment": "∀ A B C D : ℕ → ℕ,\n    (∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At stage $n$ let $U_n=\\{A_i,B_i,C_i,D_i\\mid 1\\le i<n\\}$ be the set of entries from earlier stages.",
+      "id": "used-history",
+      "lean_fragment": "let used : Set ℕ :=\n        {x | ∃ i : ℕ, 0 < i ∧ i < n ∧ (x = A i ∨ x = B i ∨ x = C i ∨ x = D i)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A_n$ be the least positive integer outside $U_n$.",
+      "id": "first-greedy-choice",
+      "lean_fragment": "IsLeast {x : ℕ | 0 < x ∧ x ∉ used} (A n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $B_n$ be the least positive integer outside $U_n$ and different from $A_n$.",
+      "id": "second-greedy-choice",
+      "lean_fragment": "IsLeast {x : ℕ | 0 < x ∧ x ∉ used ∧ x ≠ A n} (B n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C_n$ be the least positive integer outside $U_n$ and different from both $A_n$ and $B_n$.",
+      "id": "third-greedy-choice",
+      "lean_fragment": "IsLeast {x : ℕ | 0 < x ∧ x ∉ used ∧ x ≠ A n ∧ x ≠ B n} (C n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $D_n=A_n+B_n+C_n$. The first row is $(A_1,B_1,C_1,D_1)=(1,2,3,6)$. The sequence $D$ is the anti-Tribonacci sequence.",
+      "id": "fourth-column-sum",
+      "lean_fragment": "D n = A n + B n + C n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\n0 &\\le 10n-6-3A_n \\le 2,\\\\\n0 &\\le 10n-2-3B_n \\le 3,\\\\\n0 &\\le 10n+1-3C_n \\le 3,\\\\\n0 &\\le 10n-3-D_n \\le 2.\n\\end{aligned}\n$$",
+      "id": "four-integer-intervals",
+      "lean_fragment": "    ∀ n : ℕ, 0 < n →\n      let index : ℤ := (n : ℤ)\n      let remainderA : ℤ := 10 * index - 6 - 3 * (A n : ℤ)\n      let remainderB : ℤ := 10 * index - 2 - 3 * (B n : ℤ)\n      let remainderC : ℤ := 10 * index + 1 - 3 * (C n : ℤ)\n      let remainderD : ℤ := 10 * index - 3 - (D n : ℤ)\n      (0 ≤ remainderA ∧ remainderA ≤ 2) ∧\n        (0 ≤ remainderB ∧ remainderB ≤ 3) ∧\n        (0 ≤ remainderC ∧ remainderC ≤ 3) ∧\n        (0 ≤ remainderD ∧ remainderD ≤ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-2fcd1c5cdcc4b61c40f317102641ac540f9a085f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target specifies the successive least unused choices and the sum. It states the four uniform integer remainder intervals for every positive index, with inclusive bounds and ordinary integer subtraction.",
+      "credit": "The journal article attributes the conjecture to Clark Kimberling. Wieb Bosma, René Bruin, Robbert Fokkink, Jonathan Grube, Anniek Reuijl and Thian Tromp prove the four bounds in Theorem Twelve using Walnut.",
+      "motivation": "The anti-Tribonacci construction interleaves three least unused positive integers with their sum. Kimberling asked how closely four fixed linear expressions track these four columns.",
+      "statement": "Clark Kimberling conjectured that the four inequalities below hold for every positive integer $n$. Theorem Twelve of the cited paper proves them.\n\n$$\n\\begin{aligned}\n0 &\\le 10n-6-3A_n \\le 2,\\\\\n0 &\\le 10n-2-3B_n \\le 3,\\\\\n0 &\\le 10n+1-3C_n \\le 3,\\\\\n0 &\\le 10n-3-D_n \\le 2.\n\\end{aligned}\n$$",
+      "title": "Kimberling’s remainder bounds for the anti-Tribonacci sequences"
+    },
+    "zh": {
+      "contribution": "Lean 目标写明每轮依次取最小未用正整数的规则与逐项求和关系，并对每个正整数下标同时断言四个余量闭区间。减法采用通常的整数减法。",
+      "credit": "期刊论文把猜想归于 Clark Kimberling。Wieb Bosma、René Bruin、Robbert Fokkink、Jonathan Grube、Anniek Reuijl 和 Thian Tromp 在定理十二用 Walnut 证明了全部四条界。",
+      "motivation": "反 Tribonacci 构造每轮依次取三个最小未用正整数，再记录它们的和。Clark Kimberling 提出了这四列与各自线性表达式之间的统一余量界。",
+      "statement": "Clark Kimberling 猜想对每个正整数 $n$，下列四条不等式同时成立。所引论文的定理十二证明了这些不等式。\n\n$$\n\\begin{aligned}\n0 &\\le 10n-6-3A_n \\le 2,\\\\\n0 &\\le 10n-2-3B_n \\le 3,\\\\\n0 &\\le 10n+1-3C_n \\le 3,\\\\\n0 &\\le 10n-3-D_n \\le 2.\n\\end{aligned}\n$$",
+      "title": "金伯林的反 Tribonacci 数列余量界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-034851-8B75-KimberlingAntiTribonacciRemainderBounds",
+  "review_scope": {
+    "boundary_cases": "The first positive index has an empty history, so successive least choices yield one, two and three, with sum six. Index zero appears neither in the construction premise nor among the witnesses defining the history.",
+    "correspondence": {
+      "conclusion": "At each positive index all four integer remainders lie between zero and their respective inclusive upper endpoints. In column order those upper endpoints are two, three, three and two.",
+      "correspondence": "The least-element predicates encode membership and minimality of each greedy choice. The bound clauses use the same coefficients, offsets and inequalities as Equation One, with integer casts before subtraction.",
+      "definitions": "At each positive index the history consists of all four entries at earlier positive indices. The first, second and third entries are successive least unused positive integers, and the fourth entry is their sum.",
+      "hypotheses": "The same four natural-valued functions must satisfy all three minimum conditions and the sum identity at each positive index. Each minimum is taken after excluding the earlier rows and the already selected entries of the current row.",
+      "reviewer": "site-review-tCfOrTgOSd_KS98ieY2224eiFGlC9rY3sesGkxSvu3I",
+      "scope": "This is the complete four-interval conjecture for anti-Tribonacci sequences. The recurrence for the first companion sequence and the general automaticity question have separate statements later in the section.",
+      "source_statement": "Section Four of the July 2025 journal version gives the iterative construction on printed pages twelve and thirteen. Page thirteen attributes the four inequalities in Equation One to Clark Kimberling."
+    },
+    "dependencies": "The proposition uses Mathlib for sets, least elements and arithmetic. The journal proof identifies the greedy sequences using the four remainder automata from Figure Five and the four checks reported in Theorem Twelve.",
+    "domains": "The index and the four column values use natural numbers. Only positive indices contribute to the construction and the conclusion. The affine expressions and both sides of their inequalities use integers.",
+    "nonvacuity": "Each stage excludes finitely many positive integers. Successive least elements therefore exist uniquely, and recursion gives the four sequences on positive indices. Any values at index zero extend them to total functions.",
+    "preparer": "site-publication-2fcd1c5cdcc4b61c40f317102641ac540f9a085f",
+    "reviewer": "site-review-tCfOrTgOSd_KS98ieY2224eiFGlC9rY3sesGkxSvu3I",
+    "source_sha256": "525b435446896103a3608dbe7f8522fe44336c1cac12af915bf83010eba55fc8",
+    "target_digest": "cac330529546527784cabb60762787680c38ac3dee1c1752a096c8b2f4aa9ddf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Clark Kimberling"
+    ],
+    "locator": "Section Four, printed page thirteen, Equation One. The greedy construction starts at the end of printed page twelve. The proof is Theorem Twelve on printed page fourteen.",
+    "path": "README.md",
+    "prior_credit": "The paper credits Clark Kimberling with the four bounds. Wieb Bosma, René Bruin, Robbert Fokkink, Jonathan Grube, Anniek Reuijl and Thian Tromp prove all four bounds in Theorem Twelve using Walnut.",
+    "revision": "2fcd1c5cdcc4b61c40f317102641ac540f9a085f",
+    "sha256": "525b435446896103a3608dbe7f8522fe44336c1cac12af915bf83010eba55fc8"
+  },
+  "source_digest": "525b435446896103a3608dbe7f8522fe44336c1cac12af915bf83010eba55fc8",
+  "sources": {
+    "README.md": {
+      "sha256": "525b435446896103a3608dbe7f8522fe44336c1cac12af915bf83010eba55fc8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ A B C D : ℕ → ℕ,\n    (∀ n : ℕ, 0 < n →\n      let used : Set ℕ :=\n        {x | ∃ i : ℕ, 0 < i ∧ i < n ∧ (x = A i ∨ x = B i ∨ x = C i ∨ x = D i)}\n      IsLeast {x : ℕ | 0 < x ∧ x ∉ used} (A n) ∧\n        IsLeast {x : ℕ | 0 < x ∧ x ∉ used ∧ x ≠ A n} (B n) ∧\n        IsLeast {x : ℕ | 0 < x ∧ x ∉ used ∧ x ≠ A n ∧ x ≠ B n} (C n) ∧\n        D n = A n + B n + C n) →\n    ∀ n : ℕ, 0 < n →\n      let index : ℤ := (n : ℤ)\n      let remainderA : ℤ := 10 * index - 6 - 3 * (A n : ℤ)\n      let remainderB : ℤ := 10 * index - 2 - 3 * (B n : ℤ)\n      let remainderC : ℤ := 10 * index + 1 - 3 * (C n : ℤ)\n      let remainderD : ℤ := 10 * index - 3 - (D n : ℤ)\n      (0 ≤ remainderA ∧ remainderA ≤ 2) ∧\n        (0 ≤ remainderB ∧ remainderB ≤ 3) ∧\n        (0 ≤ remainderC ∧ remainderC ≤ 3) ∧\n        (0 ≤ remainderD ∧ remainderD ≤ 2)\n",
+    "state": "preparing",
+    "target_digest": "cac330529546527784cabb60762787680c38ac3dee1c1752a096c8b2f4aa9ddf"
+  },
+  "target_id": "proposition"
+}

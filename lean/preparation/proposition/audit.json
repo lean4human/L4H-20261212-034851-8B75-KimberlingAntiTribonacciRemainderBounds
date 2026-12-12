@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index one is included in both quantified statements. Index zero is unconstrained, excluded from the history and outside the conclusion.",
+      "clause": "positive-index",
+      "conclusion": "Every positive index of a tuple satisfying that premise obeys all four bounds simultaneously.",
+      "definitions": "The functions represent the four columns of successive rows, with natural inputs and outputs. The positive-index entries carry the content of the source sequences.",
+      "dependencies": "The construction premise uses the history set, the three least-element requirements and the final sum. The conclusion requires the four integer remainder inequalities.",
+      "hypotheses": "Each candidate tuple of functions must obey the greedy construction at every positive index as a single shared premise.",
+      "nonvacuity": "At each stage only finitely many previous entries and current choices can be excluded. Least unused positive integers therefore exist, so ordinary recursion gives a tuple of functions satisfying the premise.",
+      "quantifiers": "The target first quantifies four total natural-valued functions and requires the construction at every positive index. The resulting bounds are likewise universal over positive indices.",
+      "scope_and_credit": "The positive indices follow the construction in Section Four, and the universal bounds are Clark Kimberling’s conjecture as printed in Equation One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The history set is empty at the first stage because no positive natural number is strictly below one. The current row never enters its own history.",
+      "clause": "used-history",
+      "conclusion": "The history set excludes precisely the numbers that have already appeared in any of the four columns from the pool for the next greedy choice.",
+      "definitions": "The local set contains a natural number exactly when it equals one of the four entries in a strictly earlier positive row.",
+      "dependencies": "The disjunction includes the earlier sums as well as the earlier least unused entries. The current-stage exclusions are specified in the separate least-element clauses.",
+      "hypotheses": "The stage is positive, and a witness for history membership must satisfy both positivity and the strict earlier-index inequality.",
+      "nonvacuity": "At any finite stage there are at most four times the number of already completed rows of forbidden values, leaving infinitely many positive candidates.",
+      "quantifiers": "At each positive stage the membership condition existentially quantifies one earlier positive natural index and ranges over all four columns at that index.",
+      "scope_and_credit": "The set implements the extension to four sequences on printed page thirteen of the positive least-excluded-value construction described on pages twelve and thirteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first stage has empty history, so its first entry is one. An index-zero value cannot influence this step.",
+      "clause": "first-greedy-choice",
+      "conclusion": "The first entry belongs to the candidate set and is at most every element of that set, as required by the source.",
+      "definitions": "The output of the first least-excluded-value step is the least element of the set of positive naturals outside the history.",
+      "dependencies": "This step depends only on the four columns of the earlier rows through the local history set.",
+      "hypotheses": "A candidate must be positive and must differ from every value already used in an earlier row.",
+      "nonvacuity": "There is a positive number larger than all members of the finite history. The well-ordering of the positive integers then supplies a unique least candidate.",
+      "quantifiers": "The first least-element condition applies at every positive stage, and leastness compares the chosen value with every eligible natural number.",
+      "scope_and_credit": "This is the first of the three least-excluded choices in the anti-Tribonacci construction on printed page thirteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first stage only the value one is excluded from the positive candidate pool by this step, so the second entry is two.",
+      "clause": "second-greedy-choice",
+      "conclusion": "The second entry belongs to that restricted set and is at most each of its elements.",
+      "definitions": "The second entry is the minimum of the positive unused numbers after removing the current first entry from the candidate set.",
+      "dependencies": "The condition uses both the earlier four-column history and the first greedy choice at the same index.",
+      "hypotheses": "A candidate is positive, lies outside the history and differs from the current first choice.",
+      "nonvacuity": "Adding the first choice to a finite history still excludes only finitely many numbers. A unique least positive candidate remains.",
+      "quantifiers": "The second least-element condition applies at every positive stage to all eligible natural numbers after the first choice has been made.",
+      "scope_and_credit": "The source extends the same successive least-excluded-value process to the second choice among the anti-Tribonacci companion sequences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one the two current exclusions are one and two, so the third entry is three.",
+      "clause": "third-greedy-choice",
+      "conclusion": "The third entry belongs to the resulting set and is at most every other qualifying candidate.",
+      "definitions": "The third entry is the least positive number outside the history and outside both current entries already chosen.",
+      "dependencies": "This step uses the history and both earlier choices within the current row. Its value then enters the fourth-column sum.",
+      "hypotheses": "The candidate set includes positivity, exclusion from the history, and separate inequalities with the current first and second entries.",
+      "nonvacuity": "Excluding two additional values from the complement of a finite history still leaves a nonempty well-ordered set of positive integers.",
+      "quantifiers": "The third minimum is required at every positive index and compares the chosen value with every eligible natural number.",
+      "scope_and_credit": "This is the third least-excluded step in the four-column anti-Tribonacci construction on printed page thirteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first stage the first three entries are one, two and three, which makes six the first anti-Tribonacci number.",
+      "clause": "fourth-column-sum",
+      "conclusion": "The equality identifies the fourth entry with the anti-Tribonacci number for that row and supplies the fourth sequence used in the bounds.",
+      "definitions": "The fourth column adds the three least unused positive entries of the current row. Earlier fourth-column entries are included in later history sets.",
+      "dependencies": "The equality depends on the three current greedy choices and contributes the sum to the history exclusion at every later stage.",
+      "hypotheses": "The first three entries are determined successively by their least-element constraints, and the fourth is determined by their natural-number sum.",
+      "nonvacuity": "The three finite-stage minima exist and their sum is a positive natural number, so this condition supplies a fourth entry at every positive index.",
+      "quantifiers": "The sum equality is one of the construction requirements at every positive index, and all terms on its right have that same index.",
+      "scope_and_credit": "Printed page thirteen names the sum column as the anti-Tribonacci sequence A265389 and lists six as its first term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first row gives remainders one, two, two and one. At every index the comparison uses ordinary integer subtraction, so a negative remainder would violate the matching lower bound.",
+      "clause": "four-integer-intervals",
+      "conclusion": "The bounds are inclusive at both ends, with lower endpoint zero in each row and upper endpoints two, three, three and two respectively. The four linear offsets are minus six, minus two, plus one and minus three.",
+      "definitions": "The target converts the index and required entries to integers before performing subtraction. It uses coefficients minus three for each of the first three entries and minus one for the fourth.",
+      "dependencies": "Each remainder uses one sequence entry and the integer value of the common index. The third offset is additive and the fourth entry is not multiplied by three.",
+      "hypotheses": "The four sequences satisfy the least-excluded construction and sum at every positive stage, and an arbitrary positive index is taken in the conclusion.",
+      "nonvacuity": "Finite exclusions give all three least choices in each row, and their sum gives the fourth. The bounds apply to the resulting infinite sequences and hold at the included first index.",
+      "quantifiers": "All four inequalities are conjoined under the same universal quantifier over positive natural indices, after the full construction premise.",
+      "scope_and_credit": "Equation One states all four intervals under Clark Kimberling’s name. The six journal authors prove the complete conjunction in Theorem Twelve using Walnut.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "acb12f76fb2330ab0b6da7f888f8a09d298b6e9f0fa6fcacee88baf71a7ce9e2",
+  "repository": "lean4human/L4H-20261212-034851-8B75-KimberlingAntiTribonacciRemainderBounds",
+  "reviewer_operation": "site-review-tCfOrTgOSd_KS98ieY2224eiFGlC9rY3sesGkxSvu3I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The July 2025 journal version gives the least-excluded construction at the end of page twelve and the start of page thirteen, followed by Kimberling’s four inequalities in Equation One. The frozen text and target use all four earlier entries in the history, exclude current choices in order, and define the fourth entry as their sum. They quantify every positive index and assert all four bounds with integer subtraction and inclusive endpoints. The first row follows from the empty history. Theorem Twelve addresses the exact four intervals, and the separately stated recurrence and general automaticity conjecture have their own conclusions and source locations.",
+  "source_digest": "525b435446896103a3608dbe7f8522fe44336c1cac12af915bf83010eba55fc8",
+  "target_id": "proposition"
+}
