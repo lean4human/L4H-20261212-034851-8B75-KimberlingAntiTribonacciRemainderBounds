@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-034851-8B75-KimberlingAntiTribonacciRemainderBounds",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Clark Kimberling conjectured that the four inequalities below hold for every positive integer $n$. Theorem Twelve of the cited paper proves them.\n\n$$\n\\begin{aligned}\n0 &\\le 10n-6-3A_n \\le 2,\\\\\n0 &\\le 10n-2-3B_n \\le 3,\\\\\n0 &\\le 10n+1-3C_n \\le 3,\\\\\n0 &\\le 10n-3-D_n \\le 2.\n\\end{aligned}\n$$",
+          "title": "Kimberling’s remainder bounds for the anti-Tribonacci sequences",
+          "value": "The four bounds give uniform integer error intervals around linear formulas for the three sequences of least unused entries and for their termwise sum. The published proof uses finite automata to verify the greedy construction for all indices."
+        },
+        "zh": {
+          "statement": "Clark Kimberling 猜想对每个正整数 $n$，下列四条不等式同时成立。所引论文的定理十二证明了这些不等式。\n\n$$\n\\begin{aligned}\n0 &\\le 10n-6-3A_n \\le 2,\\\\\n0 &\\le 10n-2-3B_n \\le 3,\\\\\n0 &\\le 10n+1-3C_n \\le 3,\\\\\n0 &\\le 10n-3-D_n \\le 2.\n\\end{aligned}\n$$",
+          "title": "金伯林的反 Tribonacci 数列余量界",
+          "value": "四条界分别给出三个贪心取最小未用数的数列和它们的逐项和相对于线性公式的统一整数误差区间。论文用有限自动机在所有下标上核验了该贪心构造。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Clark Kimberling"
+        ],
+        "locator": "Section Four, printed page thirteen, Equation One. The greedy construction starts at the end of printed page twelve. The proof is Theorem Twelve on printed page fourteen.",
+        "path": "README.md",
+        "prior_credit": "The paper credits Clark Kimberling with the four bounds. Wieb Bosma, René Bruin, Robbert Fokkink, Jonathan Grube, Anniek Reuijl and Thian Tromp prove all four bounds in Theorem Twelve using Walnut.",
+        "revision": "2fcd1c5cdcc4b61c40f317102641ac540f9a085f",
+        "sha256": "525b435446896103a3608dbe7f8522fe44336c1cac12af915bf83010eba55fc8"
+      },
+      "state": "preparing",
+      "target_digest": "cac330529546527784cabb60762787680c38ac3dee1c1752a096c8b2f4aa9ddf"
+    }
+  }
 }
