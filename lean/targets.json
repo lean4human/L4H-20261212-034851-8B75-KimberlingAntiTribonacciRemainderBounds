@@ -24,6 +24,30 @@
           "value": "四条界分别给出三个贪心取最小未用数的数列和它们的逐项和相对于线性公式的统一整数误差区间。论文用有限自动机在所有下标上核验了该贪心构造。"
         }
       },
+      "review": {
+        "boundary_cases": "The first positive index has an empty history, so successive least choices yield one, two and three, with sum six. Index zero appears neither in the construction premise nor among the witnesses defining the history.",
+        "correspondence": {
+          "conclusion": "At each positive index all four integer remainders lie between zero and their respective inclusive upper endpoints. In column order those upper endpoints are two, three, three and two.",
+          "correspondence": "The least-element predicates encode membership and minimality of each greedy choice. The bound clauses use the same coefficients, offsets and inequalities as Equation One, with integer casts before subtraction.",
+          "definitions": "At each positive index the history consists of all four entries at earlier positive indices. The first, second and third entries are successive least unused positive integers, and the fourth entry is their sum.",
+          "hypotheses": "The same four natural-valued functions must satisfy all three minimum conditions and the sum identity at each positive index. Each minimum is taken after excluding the earlier rows and the already selected entries of the current row.",
+          "reviewer": "site-review-tCfOrTgOSd_KS98ieY2224eiFGlC9rY3sesGkxSvu3I",
+          "scope": "This is the complete four-interval conjecture for anti-Tribonacci sequences. The recurrence for the first companion sequence and the general automaticity question have separate statements later in the section.",
+          "source_statement": "Section Four of the July 2025 journal version gives the iterative construction on printed pages twelve and thirteen. Page thirteen attributes the four inequalities in Equation One to Clark Kimberling."
+        },
+        "dependencies": "The proposition uses Mathlib for sets, least elements and arithmetic. The journal proof identifies the greedy sequences using the four remainder automata from Figure Five and the four checks reported in Theorem Twelve.",
+        "domains": "The index and the four column values use natural numbers. Only positive indices contribute to the construction and the conclusion. The affine expressions and both sides of their inequalities use integers.",
+        "evidence": {
+          "audit_sha256": "98f70e981a69f9958d2f4d7fb1708d41617e33c7d46a213da907ba5d876f2e44",
+          "owner_pull_request": 1,
+          "proposal_sha256": "acb12f76fb2330ab0b6da7f888f8a09d298b6e9f0fa6fcacee88baf71a7ce9e2"
+        },
+        "nonvacuity": "Each stage excludes finitely many positive integers. Successive least elements therefore exist uniquely, and recursion gives the four sequences on positive indices. Any values at index zero extend them to total functions.",
+        "preparer": "site-publication-2fcd1c5cdcc4b61c40f317102641ac540f9a085f",
+        "reviewer": "site-review-tCfOrTgOSd_KS98ieY2224eiFGlC9rY3sesGkxSvu3I",
+        "source_sha256": "525b435446896103a3608dbe7f8522fe44336c1cac12af915bf83010eba55fc8",
+        "target_digest": "cac330529546527784cabb60762787680c38ac3dee1c1752a096c8b2f4aa9ddf"
+      },
       "source": {
         "authors": [
           "Clark Kimberling"
@@ -34,7 +58,7 @@
         "revision": "2fcd1c5cdcc4b61c40f317102641ac540f9a085f",
         "sha256": "525b435446896103a3608dbe7f8522fe44336c1cac12af915bf83010eba55fc8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cac330529546527784cabb60762787680c38ac3dee1c1752a096c8b2f4aa9ddf"
     }
   }
